@@ -1,0 +1,150 @@
+/* temperature converter - task 3
+   made it look like a little gadget: dark body, a "screen" for the result, orange digits. */
+
+:root {
+  --page: #e8e4dc;
+  --body: #24272c;
+  --panel: #2f333a;
+  --screen: #151719;
+  --text: #f1eee8;
+  --dim: #a7a49d;
+  --orange: #ff9f43;
+  --red: #ff6b6b;
+  --green: #7bd88f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;          /* centred on the page */
+  padding: 24px 14px;
+  background: var(--page);
+  font-family: "Work Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.gadget {
+  width: 100%;
+  max-width: 420px;
+  background: var(--body);
+  border-radius: 22px;
+  padding: 28px 24px 22px;
+  box-shadow: 0 2px 0 #000, 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  font-family: "Space Mono", monospace;
+  font-size: 26px;
+  margin: 0 0 4px;
+}
+h1 span { color: var(--orange); }
+.hint { color: var(--dim); font-size: 15px; margin: 0 0 22px; }
+
+label[for="temp-input"], legend {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dim);
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+#temp-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: "Space Mono", monospace;
+  font-size: 28px;
+  color: var(--orange);
+  background: var(--screen);
+  border: 2px solid var(--panel);
+  border-radius: 10px;
+}
+#temp-input::placeholder { color: #4b4f56; }
+#temp-input:focus { outline: none; border-color: var(--orange); }
+#temp-input.invalid { border-color: var(--red); }
+
+.error { min-height: 22px; margin: 6px 0 10px; font-size: 14px; color: var(--red); }
+
+fieldset { border: none; margin: 0 0 20px; padding: 0; }
+
+/* the three unit buttons are really radio buttons */
+.units { display: flex; gap: 8px; }
+.units label { flex: 1; cursor: pointer; }
+.units input { position: absolute; opacity: 0; }
+.units span {
+  display: block;
+  text-align: center;
+  padding: 10px 0;
+  background: var(--panel);
+  border-radius: 10px;
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--dim);
+}
+.units input:checked + span { background: var(--orange); color: var(--body); }
+.units input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.buttons { display: flex; gap: 10px; }
+button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#convert-btn { flex: 1; background: var(--text); color: var(--body); }
+#convert-btn:hover { background: #fff; }
+button.plain { background: transparent; color: var(--dim); border: 2px solid var(--panel); }
+button.plain:hover { color: var(--text); }
+button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* result screen */
+.screen {
+  margin-top: 22px;
+  background: var(--screen);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.screen h2 { font-size: 13px; font-weight: 600; color: var(--dim); margin: 0 0 6px; }
+.status { font-size: 14px; color: var(--dim); margin: 0 0 12px; }
+.status.ok { color: var(--green); }
+.status.bad { color: var(--red); }
+.status.cold { color: #8ecbff; }
+
+.readout { list-style: none; margin: 0; padding: 0; }
+.readout li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px dashed #33373d;
+}
+.unit-name { color: var(--dim); font-size: 15px; }
+.num {
+  font-family: "Space Mono", monospace;
+  font-size: 22px;
+  color: var(--orange);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.readout li.from .num { color: var(--text); }   /* the unit you typed in */
+
+details { margin-top: 18px; color: var(--dim); font-size: 14px; }
+summary { cursor: pointer; }
+details p { margin: 8px 0 0; }
+
+@media (max-width: 380px) {
+  .gadget { padding: 22px 16px 18px; }
+  #temp-input { font-size: 24px; }
+  .num { font-size: 19px; }
+}

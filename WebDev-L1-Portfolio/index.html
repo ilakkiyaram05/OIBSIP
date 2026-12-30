@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <meta name="description" content="Ilakkiya R, web designer. A bit about me, what I know, and things I've built.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <noscript><style>.menu-toggle { display: none !important; } .nav ul { display: flex !important; }</style></noscript>
+</head>
+<body>
+
+  <header class="top" id="top">
+    <nav class="nav" aria-label="Sections">
+      <a href="#home" class="me">Ilakkiya R</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">menu</button>
+      <ul id="menu">
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <section id="home" class="intro">
+      <div class="avatar" role="img" aria-label="Ilakkiya R avatar">
+        <span>I</span>
+      </div>
+      <div>
+        <p class="hi">hi, I'm</p>
+        <h1>Ilakkiya R</h1>
+        <p class="role"><mark>Web designer</mark></p>
+      </div>
+    </section>
+
+    <!-- about -->
+    <section id="about">
+      <h2>About me</h2>
+      <p>
+        I'm doing the web development internship at Oasis Infobyte, and this site is one of my first projects there.
+        I like the part where a page goes from a messy sketch to something that actually works on my phone.
+        These days I'm practising HTML, CSS and JavaScript by building small things and fixing what breaks.
+      </p>
+    </section>
+
+    <!-- skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <h3>Comfortable with</h3>
+      <ul class="tags">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>C Programming</li>
+        <li>Python</li>
+      </ul>
+      <h3>Still learning</h3>
+      <ul class="tags tags-new">
+        <li>JavaScript</li>
+        <li>Java</li>
+      </ul>
+    </section>
+
+    <!-- projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="project">
+        <h3>Leafy Corner</h3>
+        <p class="meta">HTML · CSS · 2026</p>
+        <p>A landing page for a made-up plant shop.</p>
+        <a href="https://github.com/ilakkiyaram05/OIBSIP/tree/main/WebDev-L1-LandingPage" target="_blank" rel="noopener">code on GitHub</a>
+      </article>
+
+      <article class="project">
+        <h3>Temperature converter</h3>
+        <p class="meta">HTML · CSS · JavaScript · 2026</p>
+        <p>Type a number, pick °C, °F or K, and it shows all three. It complains if you type letters or go below absolute zero.</p>
+        <a href="https://github.com/ilakkiyaram05/OIBSIP/tree/main/WebDev-L1-TemperatureConverter" target="_blank" rel="noopener">code on GitHub</a>
+      </article>
+
+      <article class="project">
+        <h3>This portfolio</h3>
+        <p class="meta">HTML · CSS · a little JavaScript · 2026</p>
+        <p>The page you're reading. I kept it to one column so it reads like a page, not a template.</p>
+        <a href="https://github.com/ilakkiyaram05/OIBSIP/tree/main/WebDev-L1-Portfolio" target="_blank" rel="noopener">code on GitHub</a>
+      </article>
+    </section>
+
+    <!-- contact -->
+    <section id="contact">
+      <h2>Say hello</h2>
+      <p>I'm looking for internships and people to build things with. Email is the best way to reach me.</p>
+      <p class="contact-name">Ilakkiya R</p>
+      <ul class="contact">
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12"/><path d="M2 5 L10 11 L18 5"/></svg>
+          <a href="mailto:ilakkiyaramasamy2006_bcs27@mepcoeng.ac.in">ilakkiyaramasamy2006_bcs27@mepcoeng.ac.in</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M6 9 V14 M6 6 V6.5 M10 14 V9 M10 11 C10 9 14 8.5 14 11 V14"/></svg>
+          <a href="https://www.linkedin.com/in/ilakkiya-ram" target="_blank" rel="noopener">LinkedIn</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6 L3 10 L7 14 M13 6 L17 10 L13 14"/></svg>
+          <a href="https://github.com/ilakkiyaram05" target="_blank" rel="noopener">GitHub</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><a href="#home">back to top</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leafy Corner | a plant a month, picked for your room</title>
+  <meta name="description" content="Leafy Corner is a made-up plant shop I designed for my Oasis Infobyte internship. HTML and CSS only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Main">
+      <a href="#top" class="logo">leafy corner<span class="dot"></span></a>
+
+      <input type="checkbox" id="menu" class="menu-check" aria-label="Show menu">
+      <label for="menu" class="menu-btn" aria-hidden="true">menu</label>
+
+      <ul class="links">
+        <li><a href="#what">What you get</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#boxes">Boxes</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1>We send you one plant a month. <mark>You keep it alive.</mark></h1>
+        <p class="sub">
+          Tell us how much light your room gets and how often you remember to water.
+          We pick a plant that can handle it and post it to you in a pot, with a note on how to look after it.
+        </p>
+        <a href="#boxes" class="btn">Pick a box</a>
+        <p class="small-print">Cancel whenever. No hard feelings.</p>
+      </div>
+      <figure class="hero-pic" aria-hidden="true">
+        <svg viewBox="0 0 300 320">
+          <path d="M150 230 V110" class="stem"/>
+          <path d="M150 190 C105 190 70 160 66 118 C112 120 146 150 150 190Z" class="leaf"/>
+          <path d="M150 160 C196 158 228 128 232 88 C186 90 154 120 150 160Z" class="leaf dark"/>
+          <path d="M150 128 C126 116 116 90 120 62 C146 74 156 100 150 128Z" class="leaf"/>
+          <path d="M92 228 H208 L194 304 H106Z" class="pot"/>
+          <path d="M86 216 H214 V236 H86Z" class="rim"/>
+        </svg>
+        <figcaption class="sticker">this month: pothos</figcaption>
+      </figure>
+    </section>
+
+    <!-- section 1: -->
+    <section id="what" class="section">
+      <div class="wrap">
+        <h2>What's in the box</h2>
+        <div class="get">
+          <article class="get-main">
+            <h3>A plant that suits your room</h3>
+            <p>
+              Before your first box you answer five questions: which way your window faces, whether you have pets,
+              and things like that. A north-facing bedroom gets a snake plant, not a fern that will sulk and die in a week.
+            </p>
+          </article>
+          <article class="get-side pink">
+            <h3>A real pot</h3>
+            <p>Ceramic, with a drainage hole and a saucer. You can put it straight on the shelf.</p>
+          </article>
+          <article class="get-side">
+            <h3>A care card</h3>
+            <p>Half a page, written plainly. How much water, how often, and what yellow leaves mean.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- section 2: -->
+    <section id="how" class="section lime">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol class="how">
+          <li><span>1</span><p><strong>Answer the questions.</strong> It takes about three minutes.</p></li>
+          <li><span>2</span><p><strong>We pick and pack.</strong> Your plant ships within a week, wrapped in paper, no plastic.</p></li>
+          <li><span>3</span><p><strong>It arrives.</strong> If it dies in the first 30 days, send us a photo and we'll send another one.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- section 3: -->
+    <section id="boxes" class="section">
+      <div class="wrap">
+        <h2>Boxes</h2>
+        <p class="note">These prices are made up for this project.</p>
+        <div class="boxes">
+          <article class="box">
+            <h3>Small</h3>
+            <p class="price">₹499 <small>a month</small></p>
+            <p>One small plant that fits on a desk or a windowsill.</p>
+            <a href="#top" class="btn btn-line">Choose small</a>
+          </article>
+          <article class="box box-pick">
+            <p class="tag">Best Seller</p>
+            <h3>Two plants</h3>
+            <p class="price">₹899 <small>a month</small></p>
+            <p>Two plants each month, so you build up a little corner fast.</p>
+            <a href="#top" class="btn">Choose two plants</a>
+          </article>
+          <article class="box">
+            <h3>Big one</h3>
+            <p class="price">₹1,499 <small>a month</small></p>
+            <p>One tall floor plant, like a monstera or a fiddle leaf fig.</p>
+            <a href="#top" class="btn btn-line">Choose big one</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- section 4: questions, using <details> so they open without JS -->
+    <section id="questions" class="section pinkband">
+      <div class="wrap narrow">
+        <h2>FAQs</h2>
+        <details>
+          <summary>What if I kill it?</summary>
+          <p>It happens. Send a photo within 30 days and we'll replace it and tell you what probably went wrong.</p>
+        </details>
+        <details>
+          <summary>I have a cat. Is that a problem?</summary>
+          <p>Specify in the questions and we'll only send plants that are safe for pets.</p>
+        </details>
+        <details>
+          <summary>Can I skip a month?</summary>
+          <p>Yes, skip or pause any time before your next box ships.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-cols">
+      <div>
+        <p class="logo">leafy corner<span class="dot"></span></p>
+        <p>A made-up shop for my web development internship. The links below are placeholders.</p>
+      </div> 
+      <ul>
+        <li><a href="mailto:ria@example.com">ria@example.com</a></li>
+        <li><a href="#top">+91 91234 67890</a></li>
+      </ul>
+      <ul>
+        <li><a href="#top">Facebook</a></li>
+        <li><a href="#top">Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature converter</title>
+  <meta name="description" content="Converts between Celsius, Fahrenheit and Kelvin. Checks your input and won't let you go below absolute zero.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="gadget">
+    <h1>temp<span>.</span>converter</h1>
+    <p></p>
+    <form id="converter" novalidate>
+      <label for="temp-input">Temperature</label>
+      <input type="text" id="temp-input" inputmode="decimal" autocomplete="off"
+             placeholder="0" aria-describedby="input-error" aria-invalid="false">
+      <p id="input-error" class="error" role="alert"></p>
+
+      <fieldset>
+        <legend>Unit in</legend>
+        <div class="units">
+          <label><input type="radio" name="unit" value="C" checked><span>°C</span></label>
+          <label><input type="radio" name="unit" value="F"><span>°F</span></label>
+          <label><input type="radio" name="unit" value="K"><span>K</span></label>
+        </div>
+      </fieldset>
+
+      <div class="buttons">
+        <button type="submit" id="convert-btn">Convert</button>
+        <button type="button" id="reset-btn" class="plain">Clear</button>
+      </div>
+    </form>
+
+    <!-- all three units show at once -->
+    <section class="screen" aria-labelledby="results-title">
+      <h2 id="results-title">Result</h2>
+      <p id="status" class="status" aria-live="polite"></p>
+      <ul class="readout">
+        <li><span class="unit-name">Celsius</span><span class="num" id="out-C">--</span></li>
+        <li><span class="unit-name">Fahrenheit</span><span class="num" id="out-F">--</span></li>
+        <li><span class="unit-name">Kelvin</span><span class="num" id="out-K">--</span></li>
+      </ul>
+    </section>
+
+    <details>
+      <summary>The formulas I used</summary>
+      <p>°F = °C × 9/5 + 32<br>°C = (°F − 32) × 5/9<br>K = °C + 273.15</p>
+      <p>Absolute zero is 0 K, which is −273.15 °C or −459.67 °F. You can't go colder than that, so the converter won't let you.</p>
+    </details>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

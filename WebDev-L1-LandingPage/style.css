@@ -1,0 +1,259 @@
+/* Leafy Corner - styles
+   Task 1, Oasis Infobyte web dev internship. HTML + CSS only.
+   Idea: black outlines + flat colour blocks, a bit like stickers on a notebook. */
+
+/* my colours, so I don't keep typing hex codes */
+:root {
+  --ink: #1a1a1a;
+  --paper: #fbfaf5;
+  --lime: #c8e64c;
+  --pink: #f7c9d2;
+  --leaf: #4f8a3c;
+  --grey: #55534d;
+  --outline: 2px solid var(--ink);
+  --shadow: 5px 5px 0 var(--ink);   /* hard shadow, no blur */
+}
+
+* { box-sizing: border-box; }   /* so padding doesn't make boxes wider */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;      /* stops headings hiding under the sticky bar */
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Karla", Arial, sans-serif;
+  font-size: 17px;               /* body size */
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: "Archivo", "Arial Black", sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+h1 { font-size: clamp(36px, 6vw, 60px); }   /* heading sizes */
+h2 { font-size: clamp(30px, 4.5vw, 44px); }
+h3 { font-size: 21px; }
+p { margin: 0 0 14px; }
+a { color: inherit; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 720px; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: var(--outline);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.logo {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  text-decoration: none;
+  margin: 0;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--leaf);
+}
+.links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.links a { text-decoration: none; font-weight: 600; }
+.links a:hover { text-decoration: underline wavy var(--leaf); text-underline-offset: 6px; }
+
+.menu-check { position: absolute; opacity: 0; }  /* hidden but still works with keyboard */
+.menu-btn { display: none; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: var(--lime);
+  border: var(--outline);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn-line { background: var(--paper); }
+a:focus-visible, summary:focus-visible { outline: 3px dashed var(--leaf); outline-offset: 4px; }
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;    /* text gets more room than the picture */
+  gap: 40px;
+  align-items: center;
+  padding-top: 64px;
+  padding-bottom: 72px;
+}
+mark {
+  background: linear-gradient(transparent 55%, var(--lime) 55%);  /* highlighter look */
+  color: inherit;
+}
+.sub { font-size: 19px; color: var(--grey); max-width: 520px; margin-bottom: 26px; }
+.small-print { font-size: 14px; color: var(--grey); margin-top: 14px; }
+
+.hero-pic {
+  position: relative;
+  margin: 0;
+  background: var(--pink);
+  border: var(--outline);
+  border-radius: 46% 54% 40% 60% / 55% 45% 55% 45%;   /* wobbly blob, not a perfect circle */
+  padding: 24px;
+}
+.hero-pic svg { display: block; width: 100%; max-width: 300px; margin: 0 auto; }
+.stem { stroke: var(--ink); stroke-width: 4; fill: none; }
+.leaf { fill: var(--leaf); stroke: var(--ink); stroke-width: 2; }
+.leaf.dark { fill: #2f5e2a; }
+.pot { fill: #e0885a; stroke: var(--ink); stroke-width: 2; }
+.rim { fill: #c96f43; stroke: var(--ink); stroke-width: 2; }
+.sticker {
+  position: absolute;
+  right: 6px;
+  bottom: 14px;
+  background: var(--lime);
+  border: var(--outline);
+  padding: 4px 12px;
+  font-weight: 600;
+  font-size: 14px;
+  transform: rotate(-4deg);
+}
+
+/* ---------- sections ---------- */
+.section { padding: 72px 0; border-top: var(--outline); }
+.lime { background: var(--lime); }
+.pinkband { background: var(--pink); }
+.note { color: var(--grey); margin-top: -6px; }
+
+/* what's in the box: big card on the left, two small stacked on the right */
+.get {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+.get article {
+  background: #fff;
+  border: var(--outline);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+.get-main { grid-row: span 2; font-size: 18px; }
+.get-side.pink { background: var(--pink); transform: rotate(1deg); }
+
+/* how it works: big numbers in a row */
+.how { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 24px; }
+.how li { flex: 1 1 240px; display: flex; gap: 14px; align-items: flex-start; }
+.how span {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 1;
+}
+
+/* boxes */
+.boxes {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;   /* middle one a bit wider */
+  gap: 22px;
+  align-items: start;
+}
+.box {
+  border: var(--outline);
+  background: #fff;
+  padding: 24px;
+}
+.box-pick { box-shadow: var(--shadow); background: var(--lime); }
+.tag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  padding: 2px 10px;
+  transform: rotate(-2deg);
+}
+.price { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 32px; margin-bottom: 8px; }
+.price small { font-family: "Karla", sans-serif; font-weight: 400; font-size: 15px; }
+
+/* questions */
+details {
+  background: var(--paper);
+  border: var(--outline);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+details p { margin: 10px 0 0; }
+
+/* footer */
+.foot { background: var(--ink); color: var(--paper); padding: 48px 0; }
+.foot-cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li { margin-bottom: 8px; }
+.foot .dot { background: var(--lime); }
+.foot p { color: #cfcdc4; max-width: 340px; }
+.foot .logo { color: var(--paper); margin-bottom: 10px; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-top: 40px; }
+  .hero-pic { max-width: 340px; }
+  .boxes { grid-template-columns: 1fr; max-width: 460px; }
+  .get { grid-template-columns: 1fr; }
+  .get-main { grid-row: auto; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 680px) {
+  .menu-btn {
+    display: block;
+    border: var(--outline);
+    padding: 6px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--lime);
+  }
+  .links {
+    display: none;            /* hidden until the checkbox is ticked */
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--paper);
+    border-bottom: var(--outline);
+  }
+  .links li { border-top: 1px solid #d8d6cc; }
+  .links a { display: block; padding: 14px 20px; }
+  .menu-check:checked ~ .links { display: flex; }
+  .menu-check:focus-visible + .menu-btn { outline: 3px dashed var(--leaf); }
+
+  .section { padding: 52px 0; }
+  .foot-cols { grid-template-columns: 1fr; }
+  .get-side.pink { transform: none; }   /* keep it straight on small screens */
+}
